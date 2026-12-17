@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CA Inter: Today</title>
+<meta name="claude:search" content="A daily study planner for CA Intermediate. It gives dated chapter-wise topics for each day, tracks ticks and Sunday test scores, and gives extra turns to the weakest subject. Large buttons for one-handed use.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3efe6;--card:#fffdf8;--ink:#1d2633;--mute:#58657a;--go:#0f766e;--on:#fff;--line:#ddd5c4;--done:#e3f3e6;--doneline:#2f8f4e;--warm:#b45309;--shadow:0 1px 2px rgba(29,38,51,.08),0 6px 16px rgba(29,38,51,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151d;--card:#1a2230;--ink:#edf1f7;--mute:#9eabbd;--go:#5eead4;--on:#06241f;--line:#2c3649;--done:#16301f;--doneline:#4ade80;--warm:#fbbf24;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151d;--card:#1a2230;--ink:#edf1f7;--mute:#9eabbd;--go:#5eead4;--on:#06241f;--line:#2c3649;--done:#16301f;--doneline:#4ade80;--warm:#fbbf24;--shadow:0 1px 2px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1.1rem 3rem}
+h1{font-size:2rem;margin:.2rem 0 0;letter-spacing:-.01em}
+h2{font-size:1.1rem;margin:2.2rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--go);display:inline-block}
+p{margin:.35rem 0;color:var(--mute)}
+#left{color:var(--warm);font-weight:700}
+#progress{color:var(--go);font-weight:700}
+b{color:var(--ink)}
+.task{display:flex;gap:.9rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--go);border-radius:14px;padding:1rem;margin:.8rem 0 .3rem;cursor:pointer;box-shadow:var(--shadow)}
+.task input{width:2rem;height:2rem;flex:none;accent-color:var(--go)}
+.task b{display:block;font-size:1.05rem}
+.task span{color:var(--mute)}
+.task.done{background:var(--done);border-left-color:var(--doneline)}
+.fin{display:block;margin:.1rem 0 .6rem 1rem;color:var(--mute)}
+.fin input{width:1.4rem;height:1.4rem;vertical-align:middle;accent-color:var(--go)}
+label.f{display:block;margin:.8rem 0;color:var(--mute)}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+button{font:inherit;font-weight:700;color:var(--on);background:var(--go);border:0;border-radius:10px;padding:.6rem 1rem;margin:.2rem .2rem .2rem 0;cursor:pointer;box-shadow:var(--shadow)}
+button:disabled{opacity:.6}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin-top:.6rem}
+summary{cursor:pointer;font-weight:700;color:var(--go)}
+a{color:var(--go)}
+</style></head><body><main>
+<h1 id="date"></h1><p id="left"></p>
+<div id="tasks"></div>
+<p id="progress" aria-live="polite"></p>
+
+<h2>End-of-day quiz</h2>
+<label class="f">Quiz time <input id="qtime" type="time"></label>
+<button id="qnow">Quiz me now</button>
+<div id="quiz" aria-live="polite"></div>
+<h2>Your day, about 7 study hours</h2>
+<p><b>6:30</b> Wake up, freshen up</p>
+<p><b>7:00</b> Easy walk, 30 minutes, then breakfast</p>
+<p><b>8:15 to 11:15</b> First subject: 50 minutes study, 10 minutes break</p>
+<p><b>11:15</b> Physiotherapy, only as your doctor or physiotherapist has advised</p>
+<p><b>11:45 to 2:00</b> Second subject, with breaks</p>
+<p><b>2:00 to 3:30</b> Lunch and rest, nap up to 20 minutes</p>
+<p><b>3:30 to 5:30</b> Finish both subjects’ topics</p>
+<p><b>5:30</b> Walk and time off, 45 minutes</p>
+<p><b>6:15 to 7:45</b> Revision</p>
+<p><b>7:45 to 10:30</b> Dinner and free time. No new chapters.</p>
+<p><b>10:30</b> Sleep, about 8 hours</p>
+<p>Stop physiotherapy and contact your doctor promptly if pain or swelling gets worse, or your fingers turn numb, pale or blue.</p>
+<h2>Log a test score</h2>
+<select id="sub" aria-label="Subject"></select> <input id="score" type="number" min="0" max="100" placeholder="Out of 100" aria-label="Score out of 100"> <button id="save">Save score</button>
+<p id="scores"></p>
+<h2>Your full plan</h2><div id="plan"></div>
+<h2>Settings</h2>
+<label class="f">Exam date <input id="exam" type="date"></label>
+<label class="f">Groups <select id="group"><option value="3">Both groups</option><option value="1">Group 1</option><option value="2">Group 2</option></select></label>
+<label class="f">Study hours a day, starting <input id="hours" type="number" min="2" max="12" step="0.5"></label>
+<label class="f">Highest daily hours (rises 30 minutes a week) <input id="maxhours" type="number" min="2" max="12" step="0.5"></label>
+<label class="f">Finish first round by <input id="deadline" type="date"></label>
+<label class="f"><input id="write" type="checkbox"> My doctor has cleared me to write</label>
+<p>Your ticks and scores are saved only in this browser.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='cainter';
+let s={exam:'2027-05-01',group:'3',hours:7,write:false,done:{},scores:{},start:'2026-12-14',lag:0};
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+s.start='2026-12-15';s.deadline=s.deadline||'2027-03-01';s.maxhours=s.maxhours||9;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+// name, group, type, chapters as "name:marks", highest first
+const SUB=[
+['Advanced Accounting',1,'n','Company financial statements:12|AS 14 Amalgamation:12|AS 21 Consolidated statements:7|AS 3 Cash flow statements:3|AS 2 Inventories:3|AS 10 Property, plant and equipment:3|AS 13 Investments:2|AS 16 Borrowing costs:2|AS 19 Leases:2|AS 26 Intangible assets:2|AS 28 Impairment of assets:1|AS 1 Disclosure of accounting policies:2|AS 17 Segment reporting:2|AS 18 Related party disclosures:2|AS 20 Earnings per share:2|AS 24 Discontinuing operations:1|AS 25 Interim financial reporting:2|Internal reconstruction:6|AS 15 Employee benefits:3|AS 29 Provisions and contingencies:2|AS 11 Foreign exchange rates:2|AS 4 Events after balance sheet date:1|AS 5 Prior period items and policy changes:1|AS 22 Taxes on income:1|Buyback of securities:5|Branch accounts:5|AS 9 Revenue recognition:2|AS 7 Construction contracts:1|AS 23 Associates:2|AS 27 Joint ventures:2|AS 12 Government grants:2|Framework for financial statements:2|Introduction to accounting standards:2|Applicability of accounting standards:2'],
+['Taxation',1,'n','Income tax liability computation:15|GST payment of tax:9|Advance tax, TDS and TCS:8|Set-off and carry forward:5|Residence and scope:5|Input tax credit:5|Place of supply:5|Value of supply:5|GST supply, charge, exemptions, time:9|Other sources and clubbing:5|Tax invoice and records:5|Capital gains:4|GST registration:4|GST returns and e-way bill:7|Salaries:3|Return filing:3|PGBP, house property, deductions, basics:4'],
+['Cost and Management Accounting',2,'n','Material cost:11|Cost sheet:10|Marginal costing:9|Employee cost:8|Budgetary control:8|Activity based costing:8|Service costing:8|Standard costing:7|Process costing:6|Overheads:6|Introduction:5|Cost accounting systems:5|Joint and by-products:3|Job costing:3|Unit and batch costing:2'],
+['Financial Management',2,'n','Working capital:9|Capital structure:8|Investment decisions:7|Ratio analysis:6|Cost of capital:6|Types of financing:4|Leverages:4|Dividend decision:4|Scope and objectives:2'],
+['Corporate and Other Laws',1,'t','FEMA:12|LLP Act:11|General Clauses Act:10|Accounts of companies:9|Interpretation of statutes:7|Share capital and debentures:7|Management and administration:7|Audit and auditors:6|Prospectus and allotment:6|Deposits:6|Companies incorporated outside India:5|Registration of charges:5|Incorporation:4|Dividend:4|Preliminary:2'],
+['Auditing and Ethics',2,'t','Audit evidence:15|Audit of financial statement items:14|Ethics and engagement terms:12|Risk and internal control:11|Completion and review:10|Audit report:10|Special entities:7|Strategy and planning:7|Audit of banks:6|Nature and scope:5|Audit documentation:3'],
+['Strategic Management',2,'t','External environment:14|Implementation and evaluation:12|Strategic choices:10|Introduction to SM:9|Internal environment:6']];
+const num=d=>Math.floor(Date.parse(d)/864e5),iso=n=>new Date(n*864e5).toISOString().slice(0,10),sunday=n=>(n+4)%7==0;
+const nice=n=>new Date(n*864e5).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function queue(list,type){
+const q=list.filter(x=>x[2]==type).map(x=>x[3].split('|').map(c=>{const [n,m]=c.split(':');return[x[0],n,+m]}));
+const out=[];for(let i=0;q.some(a=>a[i]);i++)q.forEach(a=>a[i]&&out.push(a[i]));return out}
+const total=q=>q.reduce((a,c)=>a+c[2],0);
+function slice(q,k,N){const T=total(q),a=k*T/N,b=(k+1)*T/N;let p=0;const r=[];for(const c of q){if(p+c[2]>a+.01&&p<b-.01)r.push(c);p+=c[2]}return r}
+const label=r=>r.map(c=>c[1]+' ('+c[0]+')').join(', then ');
+const TYPE={};SUB.forEach(x=>TYPE[x[0]]=x[2]);
+const qCount=m=>m>=10?35:m>=6?25:m>=3?20:12;
+const qMin=c=>TYPE[c[0]]=='n'?(c[2]>=6?15:10):8;
+const conceptMin=c=>Math.round(c[2]*(TYPE[c[0]]=='n'?.45:.4)*60);
+const needMin=c=>conceptMin(c)+qCount(c[2])*qMin(c);
+function draw(){
+const now=new Date(),today=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),key=iso(today);
+const exam=num(s.exam),left=exam-today,list=SUB.filter(x=>s.group=='3'||s.group==x[1]);
+const fin=s.fin=s.fin||[],sp0=s.spent=s.spent||{},fk=c=>c[0]+'~'+c[1],sp=c=>sp0[fk(c)]||0,isF=c=>fin.includes(fk(c))||sp(c)>=needMin(c);
+const allN=queue(list,'n'),allT=queue(list,'t'),qn=allN.filter(c=>!isF(c)),qt=allT.filter(c=>!isF(c));
+const days=[];for(let d=Math.max(today,num(s.start));d<=num(s.deadline);d++)if(!sunday(d))days.push(d);
+const sumN=allN.reduce((a,c)=>a+needMin(c),0),sumT=allT.reduce((a,c)=>a+needMin(c),0),h0=Math.max(2,+s.hours||6),mx=Math.max(h0,+s.maxhours||9);
+const hrsOn=d=>Math.min(mx,h0+.5*Math.floor(Math.max(0,d-num(s.start))/7));
+const cap=d=>{const hh=hrsOn(d),a=Math.round(hh*.8*60*sumN/(sumN+sumT));return[a,Math.round(hh*.8*60-a),Math.round(hh*.2*60)]};
+const h=hrsOn(today),[mn,mt,mr]=cap(today);
+const alloc=(q,cap)=>{const o=[];let l=cap;for(const c of q){if(l<=0)break;const r=needMin(c)-sp(c);if(r<=0)continue;const a=Math.min(r,l);o.push([c[0],c[1],c[2],a,sp(c)]);l-=a}return o};
+const simulate=(q,w)=>{const rem=q.map(c=>needMin(c)-sp(c)),out=[];let i=0;while(i<rem.length&&out.length<300){let l=cap(wd[out.length])[w];const it=[];while(l>0&&i<rem.length){const t=Math.min(rem[i],l);it.push(q[i]);rem[i]-=t;l-=t;if(rem[i]<=0)i++}out.push(it)}return out};
+const weak=list.filter(x=>x[0] in s.scores).sort((a,b)=>s.scores[a[0]]-s.scores[b[0]])[0];
+const how=s.write?['solve on paper','answer in writing']:['solve in a spreadsheet','answer aloud from memory'];
+let P=s.plan&&s.plan.d==key&&s.plan.v==2?s.plan:null;
+if(!P&&left>0&&today>=num(s.start)&&!sunday(today)){P=s.plan={v:2,d:key,n:alloc(qn,mn),t:alloc(qt,mt)};(s.hist=s.hist||{})[key]=[...P.n,...P.t].map(fk);save()}
+const det=x=>{const c=[x[0],x[1],x[2]],cm=conceptMin(c),qm=qMin(c),Z=qCount(c[2]),a=x[3],s0=x[4],cp=Math.max(0,Math.min(a,cm-s0)),qp=a-cp,b0=Math.max(0,s0-cm),q0=Math.floor(b0/qm),q1=Math.floor((b0+qp)/qm);
+return x[1]+': '+(cp?'concepts and solved illustrations, '+cp+' min':'')+(cp&&qp?'; ':'')+(qp?'questions '+(q0+1)+' to '+Math.max(q1,q0+1)+' of '+Z+', about '+qp+' min':'')+' ('+Math.round(100*s0/needMin(c))+'% of chapter done before today)'};
+const aS=list.filter(x=>x[2]=='n'),bS=list.filter(x=>x[2]=='t'),m=left<=12?'timed mock paper':'revise key chapters and past questions';
+const blk=(it,hw,subs,mins)=>it.length?[label(it),it.reduce((a,x)=>a+x[3],0),hw+'<br>'+it.map(det).join('<br>'),it]:[subs[today%subs.length][0],mins,m,[]];
+let t;
+if(left<=0||today<num(s.start))t=[];
+else if(sunday(today))t=[['Sunday test',120,'Test this week’s chapters without notes, then log the score.',[]],['Fix mistakes',mr,'Redo every question you got wrong.',[]]];
+else t=[blk(P.n,'Method: '+how[0]+'.',aS,mn),blk(P.t,'Method: '+how[1]+'.',bS,mt),['Revision',mr,weak?'Redo mistakes in '+weak[0]:'Recall yesterday’s chapters',[]]];
+$('date').textContent=nice(today);
+$('left').textContent=left>0?left+' days to your exam.'+(today<num(s.start)?' Your plan starts on '+nice(num(s.start))+'.':''):'Set your next exam date in Settings.';
+const done=s.done[key]||[];
+$('tasks').innerHTML=t.map((x,i)=>`<div><label class="task ${done[i]?'done':''}"><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span><b>${x[0]}</b>${x[1]} minutes. ${x[2]}</span></label>${x[3].map(c=>`<label class="fin"><input type="checkbox" data-k="${fk(c)}" ${fin.includes(fk(c))?'checked':''}> Chapter fully done: ${c[1]}</label>`).join('')}</div>`).join('');
+$('tasks').querySelectorAll('.task input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;(s.done[key]=s.done[key]||[])[i]=c.checked;if(P&&i<2)(i?P.t:P.n).forEach(x=>{const k=fk(x);sp0[k]=Math.max(0,(sp0[k]||0)+(c.checked?1:-1)*x[3])});save();draw()});
+$('tasks').querySelectorAll('.fin input').forEach(c=>c.onchange=()=>{s.fin=s.fin.filter(x=>x!=c.dataset.k);if(c.checked)s.fin.push(c.dataset.k);save();draw()});
+const n=t.filter((x,i)=>done[i]).length;
+$('progress').textContent=!t.length?'':n==t.length?'All done for today.':n+' of '+t.length+' done.';
+const keep=$('sub').value;$('sub').innerHTML=list.map(x=>`<option>${x[0]}</option>`).join('');if(list.some(x=>x[0]==keep))$('sub').value=keep;
+$('scores').textContent=list.filter(x=>x[0] in s.scores).map(x=>x[0]+': '+s.scores[x[0]]).join('. ')||'No scores yet.';
+const totC=allN.length+allT.length,leftC=qn.length+qt.length,rem=[...qn,...qt].reduce((a,c)=>a+needMin(c)-sp(c),0),Qs=[...qn,...qt].reduce((a,c)=>a+qCount(c[2]),0);
+const wd=[];for(let d=Math.max(today,num(s.start));wd.length<300;d++)if(!sunday(d))wd.push(d);
+const sn=simulate(qn,0),st=simulate(qt,1),L=Math.max(sn.length,st.length);
+let rows='';for(let i=0;i<L;i++)rows+=`<p><b>${nice(wd[i])}</b><br>${label(sn[i]||[])||'Revision'}<br>${label(st[i]||[])||'Revision'}</p>`;
+const fd=wd[L-1],dl=num(s.deadline),req=days.length?rem/days.length/60/.8:0;
+$('plan').innerHTML=L?`<p>${totC-leftC} of ${totC} chapters done. Remaining: about ${Math.round(rem/60)} hours of concepts plus roughly ${Qs} practice questions. Each chapter gets concept time plus 12 to 35 questions, depending on its marks.</p><p>You study ${h} hours today, rising by 30 minutes a week up to ${mx}. At that pace you finish the first round around <b>${nice(fd)}</b>, leaving ${Math.max(0,exam-fd)} days before the exam. ${fd<=dl?'That meets your target of '+nice(dl)+'.':'That is '+(fd-dl)+' days after your target of '+nice(dl)+'. Hitting it would need about '+(days.length?req.toFixed(1)+' study hours a day from now':'more days')+'. Chapters are ordered by marks, so the last small ones can slip into your revision months.'} A chapter closes when its time is used up, or when you tick “Chapter fully done”. Ticking a block adds its minutes to those chapters. Unticked time carries over.</p><details><summary>See projected dates and topics</summary>${rows}</details>`:`<p>All first-round chapters are done. Use the rest of your time for revision, past papers and mocks.</p>`;
+}
+for(const k of ['exam','deadline','group','hours','maxhours','write']){const el=$(k),p=k=='write'?'checked':'value';el[p]=s[k];el.onchange=()=>{s[k]=el[p];save();draw()}}
+$('save').onclick=()=>{const v=$('score').value;if(v===''||v<0||v>100)return;s.scores[$('sub').value]=+v;$('score').value='';save();draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();
+
+const Q=[
+`Draft the Schedule III balance sheet headings. Where do current maturities of long-term debt and unclaimed dividend go?|Distinguish amalgamation in the nature of merger from purchase. State the conditions, and the treatment of reserves and goodwill.|How do you compute goodwill or capital reserve and minority interest, and treat unrealised profit on intra-group stock?|Differentiate operating, investing and financing activities. Which methods apply, and how are interest and dividends classified?|At what value is inventory measured? What is included in or excluded from cost, and what is net realisable value?|What costs form part of an item's cost? How are depreciation, exchange of assets and revaluation treated?|Classify investments. How are carrying amounts, dividends and disposals treated?|What is a qualifying asset? When does capitalisation begin, get suspended and cease?|Distinguish finance and operating leases. How do lessee and lessor account for each?|State the recognition criteria. How are research and development costs and amortisation treated?|When is an asset impaired? Define recoverable amount and explain recognising an impairment loss.|Which fundamental assumptions does AS 1 recognise, and what must be disclosed about accounting policies?|How are business and geographical segments identified, and what are the 10% thresholds for reportable segments?|Who are related parties, which transactions need disclosure, and what is exempt?|How is basic EPS computed? How are bonus issues, rights issues and dilutive potential shares treated?|What is a discontinuing operation, and what must be disclosed?|What must an interim financial report contain, and which recognition and measurement principles apply?|Prepare a scheme of capital reduction with journal entries, showing how losses are written off.|Distinguish defined contribution and defined benefit plans. How is each accounted for?|State the conditions for recognising a provision. Distinguish a contingent liability from a contingent asset with examples.|How are monetary and non-monetary foreign currency items translated, and exchange differences treated?|Distinguish adjusting from non-adjusting events with examples.|How are prior period items, extraordinary items and a change in accounting policy treated?|How are current tax and deferred tax computed, and when is a deferred tax asset recognised?|State the sources, conditions and limits for a buyback, with journal entries.|Explain the debtors system and the stock and debtors system, and how foreign branches are treated.|When is revenue recognised for sale of goods, services, interest, royalty and dividend?|How are contract revenue and costs recognised under the percentage of completion method, and expected losses treated?|How is an associate identified, and how is the equity method applied in consolidated statements?|What are the types of joint venture, and how does a venturer account for each?|How are different government grants accounted for, and when are they refunded?|State the qualitative characteristics and the recognition criteria for the elements of financial statements.|What is the objective of accounting standards, and how do they differ from guidance notes?|How are companies classified for accounting standards, and who gets exemptions?`,
+`List the steps from gross total income to tax payable for an individual.|In what order is input and cash used to pay GST liability?|When must tax be deducted at source, and how does advance tax differ?|Which losses cannot be set off against other heads?|How is an individual's residential status decided?|Which credits are blocked, and what conditions allow input tax credit?|How is place of supply fixed for goods involving movement?|What is included in and excluded from transaction value?|What counts as supply without consideration?|Which incomes of a spouse or minor child are clubbed?|What must a tax invoice contain, and when must it be issued?|Which transactions are not regarded as transfer for capital gains?|Who must register for GST compulsorily?|When is an e-way bill required, and which returns are filed?|Which items make up salary, and which deductions are allowed from it?|Who must file a return, and what is a belated return?|How is annual value of a let-out house computed?`,
+`Derive EOQ and explain the reorder level.|Draw up the format of a cost sheet from materials to profit.|Define P/V ratio, break-even point and margin of safety.|Compare the Halsey and Rowan incentive plans.|What is a flexible budget and why use it?|How are activity cost drivers chosen under ABC?|What is a composite cost unit? Give two examples.|Give the formulas for material and labour variances.|How are normal loss, abnormal loss and abnormal gain treated?|Distinguish allocation, apportionment and absorption of overheads.|Classify costs by behaviour with an example of each.|Why reconcile cost and financial profit?|Name the methods of apportioning joint costs.|When is job costing suitable, and what is on a job cost sheet?|How is economic batch quantity found?`,
+`How is the operating cycle used to estimate working capital?|Explain the net income and MM approaches to capital structure.|Compare NPV and IRR. Which do you prefer when they conflict?|Break ROE down using DuPont analysis.|How is WACC computed with market-value weights?|Compare two short-term and two long-term sources of finance.|Define operating, financial and combined leverage.|State Walter's model and what it implies for payout.|Why is wealth maximisation preferred to profit maximisation?`,
+`What are current and capital account transactions under FEMA?|How is an LLP different from a partnership and a company?|What does the General Clauses Act say about computing time?|Who must file financial statements, and what goes in the Board's report?|Explain the golden rule and the mischief rule.|What conditions apply to a rights issue and bonus shares?|What is the difference between ordinary and special resolutions?|Who cannot be appointed as a company auditor?|What is the liability for misstatement in a prospectus?|Which receipts are not treated as deposits?|What documents must a foreign company deliver to the Registrar?|What happens if a charge is not registered in time?|What is the effect of the memorandum and articles?|Where must unpaid dividend be transferred, and when?|Define a small company and an associate company.`,
+`What makes audit evidence sufficient and appropriate?|How would you audit trade receivables?|What are the fundamental principles of ethics for an accountant?|What are the components of internal control?|How does an auditor treat subsequent events?|Distinguish qualified, adverse and disclaimer opinions.|What differs in auditing a government body or an NGO?|Distinguish overall audit strategy from the audit plan.|How would you verify bank advances and their classification?|What are the inherent limitations of an audit?|What is the purpose of audit documentation and who owns it?`,
+`Apply PESTLE or Porter's five forces to an industry you know.|What helps or hinders strategy implementation?|Explain Ansoff's matrix and the BCG matrix.|Distinguish vision, mission and objectives.|What are core competencies and how are they tested?`
+].map(x=>x.split('|'));
+const bank={};SUB.forEach((x,i)=>x[3].split('|').forEach((c,j)=>bank[x[0]+'~'+c.split(':')[0]]=Q[i][j]));
+function todaysQs(){
+const d=new Date(),day=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5),done=s.done[iso(day)]||[],any=done.some(Boolean);
+let text=[...document.querySelectorAll('#tasks .task')].filter((e,i)=>i<2&&(!any||done[i])).map(e=>e.querySelector('b').textContent).join(' ');
+if(sunday(day)){text=[];for(let i=1;i<7;i++)text.push(...((s.hist||{})[iso(day-i)]||[]).map(k=>{const [x,y]=k.split('~');return y+' ('+x+')'}));text=text.join(' ')}
+let keys=Object.keys(bank).filter(k=>{const [a,b]=k.split('~');return text.includes(b+' ('+a+')')});
+if(!keys.length)keys=SUB.filter(x=>text.includes(x[0])).map(x=>{const l=Object.keys(bank).filter(k=>k.startsWith(x[0]+'~'));return l[day%l.length]});
+const old=(s.shaky||[]).filter(k=>bank[k]&&!keys.includes(k)).slice(0,1);
+return keys.sort((a,b)=>(a.length*day%7)-(b.length*day%7)).slice(0,3).concat(old)}
+function quiz(){
+const keys=todaysQs(),box=$('quiz');
+box.innerHTML=keys.length?'':'<p>No chapters to quiz today.</p>';
+keys.forEach(k=>{const [a,b]=k.split('~'),el=document.createElement('div');el.className='task';el.style.display='block';
+el.innerHTML=`<b>${a}: ${b}</b><p class="qq">${bank[k]}</p><textarea rows="4" style="width:100%;box-sizing:border-box;font:inherit" aria-label="Your answer" placeholder="Type or use your phone's mic"></textarea><button>Got it</button> <button>Shaky</button> <button>Copy to get it marked</button>`;
+const [g,w,c]=el.querySelectorAll('button'),mark=weak=>{s.shaky=(s.shaky||[]).filter(x=>x!=k);if(weak)s.shaky.push(k);save();el.innerHTML=weak?'Saved. It will come back.':'Well done.'};
+g.onclick=()=>mark(false);w.onclick=()=>mark(true);
+c.onclick=()=>navigator.clipboard.writeText(`Mark my CA Inter answer and tell me what I missed.\nSubject: ${a}, ${b}\nQuestion: ${el.querySelector('.qq').textContent}\nMy answer: ${el.querySelector('textarea').value}`).then(()=>c.textContent='Copied',()=>c.textContent='Copy blocked');
+const chk=document.createElement('button'),out=document.createElement('div'),links=document.createElement('div');
+chk.textContent='Check my answer';out.style.whiteSpace='pre-wrap';el.append(chk,out,links);
+chk.onclick=async()=>{const ans=el.querySelector('textarea').value.trim();
+if(!ans){out.textContent='Type or speak your answer first. If you do not know, write “I don’t know”.';return}
+chk.disabled=true;out.textContent='Checking…';links.textContent='';
+try{const sample=window.claude&&await window.claude.use('sample');
+if(!sample){out.textContent='Instant checking is not available here. Use the copy button instead.';return}
+const lim=await sample.limits(),web=!!lim.webSearch&&/Tax|Law/.test(a);
+const r=await sample(`You are a strict but encouraging CA Intermediate examiner (India). Exam date: ${s.exam}. Subject: ${a}. Chapter: ${b}.\nQuestion: ${el.querySelector('.qq').textContent}\nStudent answer (may be voice-typed, so ignore spelling): ${ans}\nReply in plain text, no markdown, under 300 words, with these headings: Verdict (correct, partly correct or wrong), Marks (out of the marks stated in the question, or 5 if none), What you missed or got wrong, Model answer in ICAI style (for law and audit: provision or standard, analysis, conclusion; for numericals: formula, working notes, answer), How to score more. If you are unsure of a section number, limit or rate, say so and do not invent it.`,{cache:false,webSearch:web,onText:({text})=>out.textContent=text});
+out.textContent=r.text;
+(r.sources||[]).filter(x=>/^https?:/.test(x.url)).slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.url;l.textContent=x.title||x.url;l.target='_blank';l.style.cssText='display:block;color:inherit';links.appendChild(l)})}
+catch(e){out.textContent='Could not check just now. Try again in a little while, or use the copy button.'}
+finally{chk.disabled=false}};
+(async()=>{try{const sm=window.claude&&await window.claude.use('sample');if(!sm)return;const p=el.querySelector('.qq');
+const r=await sm(`You set CA Intermediate (India) exam questions in the style of ICAI past papers, RTPs and MTPs. Exam date: ${s.exam}. Subject: ${a}. Chapter: ${b}. Today's seed: ${Date.now()%9973}.\nWrite ONE question the student can answer in 5 to 8 minutes. Rules: give the marks in brackets at the end (3, 4 or 5); use a clear command word (Explain, Distinguish, Compute, State with reasons, Analyse); say exactly what to cover, for example "state any four conditions" or "distinguish in four points"; never ask a bare "what is X" or "explain X" with no scope; prefer a short scenario with facts or figures when the chapter allows it, and for numerical subjects include full figures so it can be solved. For law and tax, use current law and give a section number only if you are sure of it. Output only the question text, with no answer, no heading and no markdown. Topic hint, which you must improve on: ${bank[k]}`,{cache:false});
+const t=r.text.trim();if(t.length>20)p.textContent=t}catch(e){}})();
+box.appendChild(el)})}
+function due(){const d=new Date(),day=d.toDateString(),now=d.toTimeString().slice(0,5);
+if(now>=(s.qtime||'20:30')&&(s.shown!=day||!$('quiz').innerHTML)&&d>=new Date(2026,11,15)){draw();quiz();s.shown=day;save();$('quiz').scrollIntoView()}}
+$('qtime').value=s.qtime||'20:30';$('qtime').onchange=()=>{s.qtime=$('qtime').value;delete s.shown;save()};
+$('qnow').onclick=quiz;
+setInterval(due,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)due()});due();
+</script></body></html>
